@@ -54,7 +54,7 @@ What's vendored (from the llm-d guide, adapted to CPU + our image):
 
   ```bash
 
-  kubectl apply -f [https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/download/v1.5.0/v1-manifests.yaml](https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/download/v1.5.0/v1-manifests.yaml)
+  kubectl apply -f https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/download/v1.5.0/v1-manifests.yaml
 
   kubectl create namespace llm-d-pd-mock
 
@@ -78,7 +78,7 @@ IP=$(kubectl get service pd-disaggregation-epp -n llm-d-pd-mock -o jsonpath='{.s
 
 kubectl run curl-debug --rm -it --image=cfmanteiga/alpine-bash-curl-jq --env="IP=$IP" -- \
 
-  curl -sS -X POST [http://${IP}/v1/completions](http://${IP}/v1/completions) -H 'Content-Type: application/json' -d '{
+  curl -sS -X POST http://${IP}/v1/completions -H 'Content-Type: application/json' -d '{
 
     "model": "Qwen/Qwen3-0.6B", "prompt": "How are you today?", "max_tokens": 16 }' | jq
 
@@ -88,9 +88,9 @@ Check data-plane logs:
 
 ```bash
 
-kubectl -n llm-d-pd-mock logs -l [llm-d.ai/role=prefill](http://llm-d.ai/role=prefill) -c modelserver | grep "advertised KV"
+kubectl -n llm-d-pd-mock logs -l llm-d.ai/role=prefill -c modelserver | grep "advertised KV"
 
-kubectl -n llm-d-pd-mock logs -l [llm-d.ai/role=decode](http://llm-d.ai/role=decode)  -c modelserver | grep "pulled remote KV"
+kubectl -n llm-d-pd-mock logs -l llm-d.ai/role=decode  -c modelserver | grep "pulled remote KV"
 
 ```
 
